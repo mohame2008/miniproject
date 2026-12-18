@@ -1,0 +1,18 @@
+# depslib dependency file v1.0
+1797029376 source:c:\users\khadi\onedrive\bureau\asd_tp\miniprojet\main.c
+	<stdio.h>
+	"arthmtic.h"
+	"numbertheorytool.h"
+
+1797026280 source:c:\users\khadi\onedrive\bureau\asd_tp\miniprojet\arthmtic.c
+	<stdio.h>
+	"arthmtic.h"
+
+1797026154 c:\users\khadi\onedrive\bureau\asd_tp\miniprojet\arthmtic.h
+
+1797028585 source:c:\users\khadi\onedrive\bureau\asd_tp\miniprojet\numbertheorytool.c
+	<stdio.h>
+	"numbertheorytool.h"
+
+1797027722 c:\users\khadi\onedrive\bureau\asd_tp\miniprojet\numbertheorytool.h
+
