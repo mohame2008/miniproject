@@ -122,7 +122,60 @@ int isDeficient(int n)
     else
         return 0;
 }
+//calculating the sum of proper devisor of a number 
+int sumDivisors(int n)
+{
+    int i, sum;
 
+    sum = 0;
+
+    for (i = 1; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+            sum = sum + i;
+    }
+
+    return sum;
+}
+//cheking if two numbers are amicable
+int isAmicable(int a, int b)
+{
+    if (a <= 0 || b <= 0 || a == b)
+        return 0;
+
+    if (sumDivisors(a) == b && sumDivisors(b) == a)
+        return 1;
+    else
+        return 0;
+}
+
+//cheking if a number is prime
+int isPrime(int n)
+{
+    int i;
+
+    if (n < 2)
+        return 0;
+
+    for (i = 2; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
+//displying prime numbers 
+void generatePrimes(int start, int end)
+{
+    int i;
+
+    for (i = start; i <= end; i++)
+    {
+        if (isPrime(i))
+            printf("%d ", i);
+    }
+}
 void NumberTheoryToolsMenu()
 {
     int choice;
@@ -226,11 +279,36 @@ break;
     return 0;
 }
                 break;
-            case 6:
+            case 5:
+{
+    int a, b;
 
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    if (isAmicable(a, b))
+        printf("%d and %d are Amicable Numbers.\n", a, b);
+    else
+        printf("%d and %d are not Amicable Numbers.\n", a, b);
+
+    return 0;
+}
                 break;
 
+            case 6:
+                {               
+    int start, end;
 
+    printf("Enter the start: ");
+    scanf("%d", &start);
+
+    printf("Enter the end: ");
+    scanf("%d", &end);
+
+    generatePrimes(start, end);
+
+    return 0;
+}
 
 
             case 0:
