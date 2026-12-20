@@ -39,6 +39,40 @@ int gcdArray(int numbers[], int n)
     return result;
 }
 
+//calculating the lcm of two numbers 
+
+int lcm(int a, int b)
+{
+    if (a == 0 || b == 0)
+        return 0;
+
+    int result;
+    result = (a / gcd(a, b)) * b;
+
+    if (result < 0)
+        result = -result;
+
+    return result;
+}
+
+//calculating the lcm of elements in array 
+
+int lcmArray(int numbers[], int n)
+{
+    int result, i;
+
+    if (n <= 0)
+        return 0;
+
+    result = numbers[0];
+
+    for (i = 1; i < n; i++)
+    {
+        result = lcm(result, numbers[i]);
+    }
+
+    return result;
+}
 void NumberTheoryToolsMenu()
 {
     int choice;
@@ -62,29 +96,53 @@ void NumberTheoryToolsMenu()
                 {
     int n, i;
 
-    printf("enter the size of the table : ");
+    printf("enter the size of the array : ");
     scanf("%d", &n);
 
     if (n <= 0)
     {
-        printf("the pgcd is : 0\n");
+        printf("Invalid size!\n");
         return 0;
     }
 
-    int array[n];
+    int numbers[n];
     for (i = 0; i < n; i++)
     {
         printf("Element %d : ", i + 1);
-        scanf("%d", &array[i]);
+        scanf("%d", &numbers[i]);
     }
 
-    printf(" the pgcd is : %d\n", gcdArray(array, n));
+    printf(" the pgcd is : %d\n", gcdArray(numbers, n));
 
     return 0;
 }
 break;
 
-            case 3:
+            case 2:
+{
+    int n, i;
+
+    printf("Enter the size of the array: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Invalid size!\n");
+        return 0;
+    }
+
+    int numbers[n];
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &numbers[i]);
+    }
+
+    printf("The LCM is: %d\n", lcmArray(numbers, n));
+
+    return 0;
+}
 
                 break;
 
