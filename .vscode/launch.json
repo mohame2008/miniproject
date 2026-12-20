@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build calculator",
+      "type": "shell",
+      "command": "C:\\mingw64\\bin\\gcc.exe",
+      "args": [
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-I${workspaceFolder}/calculator",
+        "-I${workspaceFolder}/calculator/lib",
+        "${workspaceFolder}/calculator/main.c",
+        "${workspaceFolder}/calculator/arthmtic.c",
+        "${workspaceFolder}/calculator/cryptotool.c",
+        "${workspaceFolder}/calculator/ipv4.c",
+        "${workspaceFolder}/calculator/numberconversion.c",
+        "${workspaceFolder}/calculator/numbertheorytool.c",
+        "${workspaceFolder}/calculator/operationOnArrays.c",
+        "${workspaceFolder}/calculator/operationOnMatrics.c",
+        "${workspaceFolder}/calculator/operationOnStr.c",
+        "${workspaceFolder}/calculator/lib/input.c",
+        "-o",
+        "${workspaceFolder}/calculator/main.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

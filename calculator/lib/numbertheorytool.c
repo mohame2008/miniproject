@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "numbertheorytool.h"
+#include "headers/numbertheorytool.h"
 
 
 void NumberTheoryToolsMenu()

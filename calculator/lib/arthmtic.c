@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "arthmtic.h"
+#include "headers/arthmtic.h"
 void basicArithmeticMenu()
 {
     int choice;
