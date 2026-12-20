@@ -73,6 +73,56 @@ int lcmArray(int numbers[], int n)
 
     return result;
 }
+
+//cheking if a number is abundant
+
+int isAbundant(int n)
+{
+    int i, sum;
+
+    if (n <= 0)
+        return 0;
+
+    sum = 0;
+
+    for (i = 1; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+        {
+            sum = sum + i;
+        }
+    }
+
+    if (sum > n)
+        return 1;
+    else
+        return 0;
+}
+//cheking if a number is dificient
+
+int isDeficient(int n)
+{
+    int i, sum;
+
+    if (n <= 0)
+        return 0;
+
+    sum = 0;
+
+    for (i = 1; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+        {
+            sum = sum + i;
+        }
+    }
+
+    if (sum < n)
+        return 1;
+    else
+        return 0;
+}
+
 void NumberTheoryToolsMenu()
 {
     int choice;
@@ -146,11 +196,35 @@ break;
 
                 break;
 
-            case 4:
+            case 3:
+{
+    int n;
 
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (isAbundant(n))
+        printf("%d is an Abundant Number.\n", n);
+    else
+        printf("%d is not an Abundant Number.\n", n);
+
+    return 0;
+}
                 break;
-            case 5:
+            case 4:
+{
+    int n;
 
+    printf("Enter the element: ");
+    scanf("%d", &n);
+
+    if (isDeficient(n))
+        printf("%d is a Deficient Number.\n", n);
+    else
+        printf("%d is not a Deficient Number.\n", n);
+
+    return 0;
+}
                 break;
             case 6:
 
