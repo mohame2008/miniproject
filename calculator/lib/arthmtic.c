@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include "headers/arthmtic.h"
 
 float addition(float numbers[], int n)
 {
