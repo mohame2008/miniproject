@@ -1,7 +1,6 @@
 #ifndef CRYPTOTOOL_H
 #define CRYPTOTOOL_H
 
-/* Library 6: security and encryption. */
 
 void caesarEncrypt(char text[], int key);
 void caesarDecrypt(char text[], int key);

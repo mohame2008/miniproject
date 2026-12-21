@@ -123,7 +123,7 @@ double absoluteValue(double n){
     if (n<0) n=-n;
     return n ;
 }
-int basicArithmeticMenu(){
+void basicArithmeticMenu(){
     int choice,i,n,a,b;
     float numbers[100];
     double d;

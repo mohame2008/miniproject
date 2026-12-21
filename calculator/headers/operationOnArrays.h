@@ -6,7 +6,7 @@ bool isArraySorted(int arr[], int size);
 void reverseArray(int arr[], int size);
 int secondLargestElement(int arr[], int size);
 void elementFrequency(int arr[], int size);
-int removeDuplicates(int arr[], int size);
+int removeDuplicate(int arr[], int size);
 int binarySearch(int arr[], int size, int target);
 void leftshiftArray(int arr[], int size, int positions);
 void rightshiftArray(int arr[], int size, int positions);

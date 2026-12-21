@@ -1,11 +1,72 @@
 #include <stdio.h>
 #include "headers/operationOnArrays.h"
 
-/* TODO (student B): write the functions declared in arrays1d.h,
- * then replace the message below with the sub-menu.
- * Use readInt, readLine, ... from input.h for keyboard input. */
+bool isArraySorted(int arr[], int size){}
+void reverseArray(int arr[], int size){}
+int secondLargestElement(int arr[], int size){}
+void elementFrequency(int arr[], int size){}
+int removeDuplicate(int arr[], int size){}
+int binarySearch(int arr[], int size, int target){}
+void leftshiftArray(int arr[], int size, int positions){}
+void rightshiftArray(int arr[], int size, int positions){}
+void bubbleSort(int arr[], int size){}
+void selectionSort(int arr[], int size){}
+void insertionSort(int arr[], int size) {}    
+void mergeSort(int arr[], int left, int right){} 
+void quickSort(int arr[], int low, int high){}
+void findPairsWithSum(int arr[], int size, int targetSum)   {}
+int longestIncreasingSubsequence(int arr[], int size){}
+
 
 void operationOnArraysMenu(void)
 {
     printf("\n1D array operations: not implemented yet.\n");
+    int choice;
+    do {
+        printf("\n===== 1D ARRAY OPERATIONS =====\n"
+               "1. Check if array is sorted\n"
+               "2. Reverse an array\n"
+               "3. Find the second largest element\n"
+               "4. Count the frequency of each element\n"
+               "5. Remove duplicates from an array\n"
+               "6. Binary search in a sorted array\n"
+               "7. Left shift an array\n"
+               "8. Right shift an array\n"
+               "9. Bubble sort\n"
+               "10. Selection sort\n"
+               "11. Insertion sort\n"
+               "12. Merge sort\n"
+               "13. Quick sort\n"
+               "14. Find pairs with a given sum\n"
+               "15. Longest increasing subsequence\n"
+               "0. Return to Main Menu\n");
+        printf("Enter your choice: ");
+        
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1 : {printf("Check if array is sorted selected\n");
+                break;}
+            case 2 : {printf("Reverse an array selected\n");
+                break;}
+            case 3 : {printf("Find the second largest element selected\n");
+                break;}  
+            case 4 : {printf("Count the frequency of each element selected\n");
+                break;}
+            case 5 : {printf("Remove duplicates from an array selected\n");break;}
+            case 6 : {printf("Binary search in a sorted array selected\n"); break;}
+            case 7 : {printf("Left shift an array selected\n"); break;}
+            case 8 : {printf("Right shift an array selected\n"); break;}
+            case 9 : {printf("Bubble sort selected\n"); break;}
+            case 10 : {printf("Selection sort selected\n"); break;}
+            case 11 : {printf("Insertion sort selected\n"); break;}
+            case 12 : {printf("Merge sort selected\n"); break;}
+            case 13 : {printf("Quick sort selected\n"); break;}
+            case 14 : {printf("Find pairs with a given sum selected\n"); break;}
+            case 15 : {printf("Longest increasing subsequence selected\n"); break;}
+            case 0 : {printf("Returning to Main Menu...\n"); break;}
+            default : {printf("Invalid choice!\n"); break;}
+
+        }
+    } while (choice != 0);
+
 }
