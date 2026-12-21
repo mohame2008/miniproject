@@ -3,7 +3,7 @@
 
 
 
-void buildarray(float numbers[],int *n);
+
 
 float addition(float numbers[], int n);
 float Subtraction(float numbers[], int n);
