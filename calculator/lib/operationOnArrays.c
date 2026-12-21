@@ -2,7 +2,16 @@
 #include "headers/operationOnArrays.h"
 
 bool isArraySorted(int arr[], int size){}
-void reverseArray(int arr[], int size){}
+void reverseArray(int arr[], int size){
+    int i, temp;
+
+    for (i = 0; i < size / 2; i++)
+    {
+        temp = arr[i];
+        arr[i] = arr[size - 1 - i];
+        arr[size - 1 - i] = temp;
+    }
+}
 int secondLargestElement(int arr[], int size){}
 void elementFrequency(int arr[], int size){}
 int removeDuplicate(int arr[], int size){}
@@ -47,6 +56,37 @@ void operationOnArraysMenu(void)
             case 1 : {printf("Check if array is sorted selected\n");
                 break;}
             case 2 : {printf("Reverse an array selected\n");
+                      {
+    int i, n;
+
+    printf("Enter the size of the array: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Invalid size");
+        return 0;
+    }
+
+    int arr[n];
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    reverseArray(arr, n);
+                          
+for (i = 0; i < n; i++)
+{
+    printf("The element %d of the reversed array is: %d\n",i + 1, arr[i]);
+
+    }
+
+    return 0;
+}
+
                 break;}
             case 3 : {printf("Find the second largest element selected\n");
                 break;}  
