@@ -1,7 +1,21 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "headers/operationOnArrays.h"
+//cheking if array is sorted in asending order 
+bool isArraySorted(int arr[], int size){
+    int i;
 
-bool isArraySorted(int arr[], int size){}
+    for (i = 0; i < size - 1; i++)
+    {
+        if (arr[i] > arr[i + 1])
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+//reversing elements of an array 
 void reverseArray(int arr[], int size){
     int i, temp;
 
@@ -53,10 +67,27 @@ void operationOnArraysMenu(void)
         
         scanf("%d", &choice);
         switch (choice) {
-            case 1 : {printf("Check if array is sorted selected\n");
+            case 1 : { printf("Check if array is sorted selected\n");
+    int n, i;
+    printf("Enter the size of the array: ");
+    scanf("%d", &n);
+    
+    int arr[n];
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+    
+    if (isArraySorted(arr, n)) {
+        printf("The array is sorted in ascending order.\n");
+    } else {
+        printf("The array is not sorted in ascending order.\n");
+    }
+    break;
+}
                 break;}
             case 2 : {printf("Reverse an array selected\n");
-                      {
+                    
     int i, n;
 
     printf("Enter the size of the array: ");
