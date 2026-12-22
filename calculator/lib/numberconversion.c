@@ -1,89 +1,129 @@
 #include <stdio.h>
 #include "headers/numberconversion.h"
-#include "input.h"
-/* Prints n in the given base (2 to 16), followed by a newline. */
-static void printInBase(int n, unsigned int base)
-{
-    const char symbols[] = "0123456789ABCDEF";
-    char digits[40];
-    unsigned int value = n < 0 ? 0u - (unsigned int)n : (unsigned int)n;
-    int length = 0;
+#include "headers/arthmtic.h"
 
-    do {                        /* digits come out from right to left */
-        digits[length++] = symbols[value % base];
-        value /= base;
-    } while (value > 0);
 
-    if (n < 0)
-        putchar('-');
-    while (length > 0)
-        putchar(digits[--length]);
-    putchar('\n');
-}
-
-/* Prints the binary form of n. */
-void decimalToBinary(int n)
-{
-    printInBase(n, 2);
-}
-
-/* Input: a number written with 0 and 1 only (at most 19 digits).
- * Output: its decimal value, or -1 if the input is not binary. */
-int binaryToDecimal(long long n)
-{
-    int result = 0, weight = 1;
-
-    if (n < 0)
-        return -1;
-    while (n > 0) {
-        int digit = (int)(n % 10);
-        if (digit > 1)
-            return -1;
-        result += digit * weight;
-        n /= 10;
-        if (n > 0)
-            weight *= 2;
+void decimalToBinary(int n){
+    if (n == 0) {
+        printf("Binary equivalent: 0\n");
+        return;
     }
-    return result;
+    char binary[100];
+    int i = 0;
+    while (n > 0) {
+        binary[i] = modulo(n, 2) + '0';
+        n /= 2;
+        i++;
+    }
+    printf("Binary equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%c", binary[j]);
+    }
+    printf("\n");
+}
+int binaryToDecimal(long long n){
+    
+    int decimal = 0, i = 0, digit;
+    while (n != 0) {
+        digit = modulo(n, 10) + '0';
+        n /= 10;
+        decimal += digit * power(2, i);
+        ++i;
+    }
+    return decimal;
+}
+void decimalToOctal(int n){
+    if (n == 0) {
+        printf("Octal equivalent: 0\n");
+        return;
+    }
+    char octal[100];
+    int i = 0;
+    while (n > 0) {
+        octal[i] = modulo(n, 8) + '0';
+        n /= 8;
+        i++;
+    }
+    printf("Octal equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%c", octal[j]);
+    }
+    printf("\n");
+}
+void decimalToHexa(int n){
+    
+    if (n == 0) {
+        printf("Hexadecimal equivalent: 0\n");
+        return;
+    }
+    char hexa[100];
+    int i = 0;
+    while (n > 0) {
+        int digit = modulo(n, 16);
+        if (digit < 10)
+            hexa[i] = digit + '0';
+        else
+            hexa[i] = digit - 10 + 'A';
+        n /= 16;
+        i++;
+    }
+    printf("Hexadecimal equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%c", hexa[j]);
+    }
+    printf("\n");
+    
 }
 
-/* Prints the octal form of n. */
-void decimalToOctal(int n)
-{
-    printInBase(n, 8);
-}
-
-/* Prints the hexadecimal form of n. */
-void decimalToHexa(int n)
-{
-    printInBase(n, 16);
-}
-
-void numberconversionMenu(void)
-{
-    int choice, n, result;
+void numberconversionMenu(void){
+    
+    int choice;
 
     do {
         printf("\n--- Number conversion ---\n"
                "1. Decimal to binary   2. Binary to decimal\n"
                "3. Decimal to octal    4. Decimal to hexadecimal\n"
                "0. Back\n");
-        choice = readInt("Your choice: ", 0, 4);
-        if (choice == 2) {
-            result = binaryToDecimal(readLongLong("Binary number: "));
-            if (result < 0)
-                printf("Error: only digits 0 and 1 are allowed.\n");
-            else
-                printf("Result = %d\n", result);
-        } else if (choice != 0) {
-            n = readInt("Decimal number: ", -2147483647, 2147483647);
-            printf("Result = ");
-            if (choice == 1)
-                decimalToBinary(n);
-            else if (choice == 3)
-                decimalToOctal(n);
-            else
-                decimalToHexa(n);
-        }
-    } while (choice != 0);
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice)
+        {
+        case 1:{printf("Converts decimal to binary.\n");
+            int n;
+            printf("Enter a decimal number: ");
+            scanf("%d", &n);
+            decimalToBinary(n);
+            break; }
+        case 2:{printf("Converts binary to decimal.\n");
+            long long n;
+            printf("Enter a binary number: ");
+            scanf("%lld", &n);
+            printf("Decimal equivalent: %d\n", binaryToDecimal(n));
+       
+            
+            break; }
+        case 3:{printf("Converts decimal to octal.\n");
+            int n;
+            printf("Enter a decimal number: ");
+            scanf("%d", &n);
+            decimalToOctal(n);
+            break;}
+        case 4:{printf("Converts decimal to hexadecimal.\n");
+            int n;
+            printf("Enter a decimal number: ");
+            scanf("%d", &n);
+            decimalToHexa(n);
+            break;}
+        case 0:
+            printf("Returning to main menu...\n");
+            break;
+        default:
+            printf("Invalid choice. Please try again.\n");
+            break;
+        } 
+
+
+
+    }while (choice != 0);
+        
 }
