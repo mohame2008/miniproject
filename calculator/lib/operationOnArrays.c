@@ -26,6 +26,111 @@ void reverseArray(int arr[], int size){
         arr[size - 1 - i] = temp;
     }
 }
+//cerching for the second element in array
+int secondLargest(int arr[], int size) {
+   
+    int first = arr[0];
+    int second = arr[0];
+
+    for (int i = 1; i < size; i++) {
+        if (arr[i] > first) {
+            second = first;
+            first = arr[i];
+        } else if (arr[i] < first && (second == first || arr[i] > second)) {
+            second = arr[i];
+        }
+    }
+
+    if (second == first) {
+        return 0;
+    }
+
+    return second;
+    if (arr == 0 || size < 2) {
+        return 0;
+    }
+}
+//the frequency of element
+void elementFrequency(int arr[], int size) {
+     int check[size];
+    for (int i = 0; i < size; i++) {
+        check[i] = 0;
+    }
+
+    for (int i = 0; i < size; i++) {
+        if (check[i] == 1) {
+            continue;
+        }
+
+        int count = 1;
+        check[i] = 1;
+
+        for (int j = i + 1; j < size; j++) {
+            if (arr[j] == arr[i]) {
+                count++;
+                check[j] = 1;
+            }
+        }
+
+        printf("Element %d -> Frequency: %d\n", arr[i], count);
+    }
+    if (arr == 0 || size <= 0) {
+        printf("Array is empty.\n");
+        return;
+    }
+}
+//Removes duplicate elements from the array and return the new size
+ int removeDuplicates(int arr[], int size) {
+
+
+    if (arr == 0 || size <= 0) {
+        return 0;
+    }
+
+    int newsize = 0;
+
+    for (int i = 0; i < size; i++) {
+        int duplicate = 0;
+
+        for (int j = 0; j < newsize; j++) {
+            if (arr[i] == arr[j]) {
+                duplicate = 1;
+                break;
+            }
+        }
+
+        if (duplicate == 0) {
+            arr[newsize] = arr[i];
+            newsize++;
+        }
+    }
+
+    return newsize;
+}
+//searching for an element in a sorting array 
+int binarySearch(int arr[], int size, int target) {
+    if (arr == 0 || size <= 0) {
+        return -1;
+    }
+
+    int low = 0;
+    int high = size - 1;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+}
 int secondLargestElement(int arr[], int size){}
 void elementFrequency(int arr[], int size){}
 int removeDuplicate(int arr[], int size){}
@@ -119,12 +224,94 @@ for (i = 0; i < n; i++)
 }
 
                 break;}
-            case 3 : {printf("Find the second largest element selected\n");
+            case 3 : {printf("Find the second largest element selected\n");           
+    int n;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    for (int i = 0; i < n; i++) {
+    printf("Element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    int result = secondLargest(arr, n);
+    printf("Second largest element: %d\n", result);
+
+    return 0;
+}
+
                 break;}  
             case 4 : {printf("Count the frequency of each element selected\n");
+                      int n;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    elementFrequency(arr, n);
+
+    return 0;
+}
+
                 break;}
-            case 5 : {printf("Remove duplicates from an array selected\n");break;}
-            case 6 : {printf("Binary search in a sorted array selected\n"); break;}
+            case 5 : {printf("Remove duplicates from an array selected\n");
+                   int n;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    int newSize = removeDuplicates(arr, n);
+
+    printf("Array after removing duplicates:\n");
+    for (int i = 0; i < newSize; i++) {
+        printf("Element %d: %d\n", i + 1, arr[i]);
+    }
+    printf("New size: %d\n", newSize);
+
+    return 0;
+
+                      break;}
+            case 6 : {printf("Binary search in a sorted array selected\n");
+                       int n, target;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter %d sorted elements :\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter target to search: ");
+    scanf("%d", &target);
+
+    int index = binarySearch(arr, n, target);
+
+    if (index != -1) {
+        printf("Element %d found at position %d.\n", target, index + 1);
+    } else {
+        printf("Element %d not found in the array.\n", target);
+    }
+
+    return 0;
+                      break;}
             case 7 : {printf("Left shift an array selected\n"); break;}
             case 8 : {printf("Right shift an array selected\n"); break;}
             case 9 : {printf("Bubble sort selected\n"); break;}
