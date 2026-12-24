@@ -28,7 +28,9 @@ void reverseArray(int arr[], int size){
 }
 //cerching for the second element in array
 int secondLargest(int arr[], int size) {
-   
+if (arr == 0 || size < 2) {
+        return 0;
+    }
     int first = arr[0];
     int second = arr[0];
 
@@ -42,13 +44,12 @@ int secondLargest(int arr[], int size) {
     }
 
     if (second == first) {
-        return 0;
+        printf("there no second largest element.\n");
+        return -1;
     }
 
     return second;
-    if (arr == 0 || size < 2) {
-        return 0;
-    }
+
 }
 //the frequency of element
 void elementFrequency(int arr[], int size) {
@@ -61,7 +62,6 @@ void elementFrequency(int arr[], int size) {
         if (check[i] == 1) {
             continue;
         }
-
         int count = 1;
         check[i] = 1;
 
@@ -71,7 +71,6 @@ void elementFrequency(int arr[], int size) {
                 check[j] = 1;
             }
         }
-
         printf("Element %d -> Frequency: %d\n", arr[i], count);
     }
     if (arr == 0 || size <= 0) {
@@ -129,6 +128,61 @@ int binarySearch(int arr[], int size, int target) {
     }
 
     return -1;
+}
+//Sorts the array using the bubble sort algorithm
+void bubbleSort(int arr[], int size)
+{
+    int i, j, temp;
+
+    for (i = 0; i < size - 1; i++)
+    {
+        for (j = 0; j < size - 1 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+//Sorts the array using the selection sort algorithm
+void selectionSort(int arr[], int size)
+{
+    int i, j, minindex, temp;
+    for (i = 0; i < size - 1; i++)
+    {
+        minindex = i;
+        for (j = i + 1; j < size; j++)
+        {
+            if (arr[j] < arr[minindex])
+            {
+                minindex = j;
+            }
+        }
+
+        temp = arr[i];
+        arr[i] = arr[minindex];
+        arr[minindex] = temp;
+    }
+}
+//Sorts the array using the incertion sort algorithm
+void insertionSort(int arr[], int size)
+{
+    int i, j, key;
+    for (i = 1; i < size; i++)
+    {
+        key = arr[i];
+        j = i - 1;
+
+        while (j >= 0 && arr[j] > key)
+        {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
 }
 }
 int secondLargestElement(int arr[], int size){}
@@ -314,9 +368,105 @@ for (i = 0; i < n; i++)
                       break;}
             case 7 : {printf("Left shift an array selected\n"); break;}
             case 8 : {printf("Right shift an array selected\n"); break;}
-            case 9 : {printf("Bubble sort selected\n"); break;}
-            case 10 : {printf("Selection sort selected\n"); break;}
-            case 11 : {printf("Insertion sort selected\n"); break;}
+            case 9 : {printf("Bubble sort selected\n");
+                      int size, i;
+
+    printf("Enter the size of the array: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+    {
+        printf("Invalid size");
+        return 1;
+    }
+    int arr[size];
+
+    printf("Enter the elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Before sorting:\n");
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    } 
+                      
+    bubbleSort(arr, size);
+    printf("\nAfter sorting:\n");
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+
+                      
+                      break;}
+            case 10 : {printf("Selection sort selected\n");
+                       int size, i, arr[size];
+     printf("enter the size of the array :\n");
+     scanf("%d", &size);
+
+      if(size<=0){
+        printf("invalid size");
+        return 1;
+      }
+
+
+     for(i=0;i<size ;i++){
+        printf("enter the element%d:" ,i+1);
+        scanf("%d", &arr[i]);
+        }
+
+        printf("array before sorting:\n");
+        for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    selectionSort(arr, size);
+
+    printf("\nArray after sorting:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+
+
+                       break;}
+            case 11 : {printf("Insertion sort selected\n");
+                        int size, i;
+
+    printf("Enter the size of the array: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+    {
+        printf("Invalid size");
+        return 1;
+    }
+
+    int arr[size];
+ for (i = 0; i < size; i++){
+    printf("Enter the element %d :",i+1);
+        scanf("%d", &arr[i]);
+    }
+    insertionSort(arr, size);
+
+    printf("Sorted array:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+                       break;}
             case 12 : {printf("Merge sort selected\n"); break;}
             case 13 : {printf("Quick sort selected\n"); break;}
             case 14 : {printf("Find pairs with a given sum selected\n"); break;}
