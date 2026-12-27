@@ -184,6 +184,160 @@ void insertionSort(int arr[], int size)
         arr[j + 1] = key;
     }
 }
+// rotate an array to the left 
+void leftShift(int arr[], int size, int rotations)
+{
+    int i, j, temp;
+
+    rotations = rotations % size;
+
+    for (i = 0; i < rotations; i++)
+    {
+        temp = arr[0];
+
+        for (j = 0; j < size - 1; j++)
+        {
+            arr[j] = arr[j + 1];
+        }
+
+        arr[size - 1] = temp;
+    }
+}
+// rotate an array to the right
+void rightShift(int arr[], int size, int rotations)
+{
+    int i, j, temp;
+
+    rotations = rotations % size;
+
+    for (i = 0; i < rotations; i++)
+    {
+        temp = arr[size - 1];
+
+        for (j = size - 1; j > 0; j--)
+        {
+            arr[j] = arr[j - 1];
+        }
+
+        arr[0] = temp;
+    }
+}
+// Merges two sorted parts of an array into one sorted part
+void merge(int arr[], int left, int mid, int right)
+{
+    int i, j, k;
+    int temp[right - left + 1];
+
+    i = left;
+    j = mid + 1;
+    k = 0;
+
+    while (i <= mid && j <= right)
+    {
+        if (arr[i] <= arr[j])
+        {
+            temp[k] = arr[i];
+            i++;
+        }
+        else
+        {
+            temp[k] = arr[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i <= mid)
+    {
+        temp[k] = arr[i];
+        i++;
+        k++;
+    }
+
+    while (j <= right)
+    {
+        temp[k] = arr[j];
+        j++;
+        k++;
+    }
+
+    for (i = 0; i < k; i++)
+    {
+        arr[left + i] = temp[i];
+    }
+}
+// Sorts an array using the Merge Sort by recursively dividing it into smalle parts and merging them
+void mergeSort(int arr[], int left, int right)
+{
+    int mid;
+
+    if (left < right)
+    {
+        mid = (left + right) / 2;
+
+        mergeSort(arr, left, mid);
+
+        mergeSort(arr, mid + 1, right);
+
+        merge(arr, left, mid, right);
+    }
+}
+//Selects the pivot and places it in its correct position
+int partition(int arr[], int low, int high)
+{
+    int pivot, i, j, temp;
+
+    pivot = arr[high];
+    i = low - 1;
+
+    for (j = low; j < high; j++)
+    {
+        if (arr[j] <= pivot)
+        {
+            i++;
+
+            temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+
+    temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+
+    return i + 1;
+}
+//Divides the array around the pivot and recursively sorts both parts
+void quickSort(int arr[], int low, int high)
+{
+    int pivotIndex;
+
+    if (low < high)
+    {
+        pivotIndex = partition(arr, low, high);
+
+        quickSort(arr, low, pivotIndex - 1);
+
+        quickSort(arr, pivotIndex + 1, high);
+    }
+}
+//Finds and displays all pairs of elements whose sum equals the given target.
+void findPairsWithSum(int arr[], int size, int target)
+{
+    int i, j;
+
+    for (i = 0; i < size - 1; i++)
+    {
+        for (j = i + 1; j < size; j++)
+        {
+            if (arr[i] + arr[j] == target)
+            {
+                printf("(%d, %d)\n", arr[i], arr[j]);
+           }
+        }       
+    }
+}
 }
 int secondLargestElement(int arr[], int size){}
 void elementFrequency(int arr[], int size){}
@@ -271,9 +425,7 @@ void operationOnArraysMenu(void)
 for (i = 0; i < n; i++)
 {
     printf("The element %d of the reversed array is: %d\n",i + 1, arr[i]);
-
     }
-
     return 0;
 }
 
@@ -366,8 +518,68 @@ for (i = 0; i < n; i++)
 
     return 0;
                       break;}
-            case 7 : {printf("Left shift an array selected\n"); break;}
-            case 8 : {printf("Right shift an array selected\n"); break;}
+            case 7 : {printf("Left shift an array selected\n");
+                
+    int size, rotations, i;
+    printf("Enter array size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+        return 1;
+
+    int arr[size];
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+    printf("Enter number of rotations: ");
+    scanf("%d", &rotations);
+
+    leftShift(arr, size, rotations);
+
+    printf("Array after left shift: ");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+                      break;}
+            case 8 : {printf("Right shift an array selected\n");
+      int size, rotations, i;
+
+    printf("Enter array size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+        return 1;
+    int arr[size];
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter number of rotations: ");
+    scanf("%d", &rotations);
+
+    rightShift(arr, size, rotations);
+
+    printf("Array after right shift: ");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+                      break;}
             case 9 : {printf("Bubble sort selected\n");
                       int size, i;
 
@@ -467,10 +679,122 @@ for (i = 0; i < n; i++)
 
     return 0;
                        break;}
-            case 12 : {printf("Merge sort selected\n"); break;}
-            case 13 : {printf("Quick sort selected\n"); break;}
-            case 14 : {printf("Find pairs with a given sum selected\n"); break;}
-            case 15 : {printf("Longest increasing subsequence selected\n"); break;}
+            case 12 : {printf("Merge sort selected\n");
+                       int size, i;
+
+printf("Enter array size: ");
+scanf("%d", &size);
+
+if (size <= 0)
+{
+    printf("Invalid array size\n");
+    return 1;
+}
+
+int arr[size];
+
+printf("Enter array elements:\n");
+
+for (i = 0; i < size; i++)
+{
+    scanf("%d", &arr[i]);
+}
+
+mergeSort(arr, 0, size - 1);
+
+printf("Sorted array: ");
+
+for (i = 0; i < size; i++)
+{
+    printf("%d ", arr[i]);
+}
+
+return 0;}
+                       break;}
+            case 13 : {printf("Quick sort selected\n");             
+    int size, i;
+
+    printf("Enter array size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+    {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+    int arr[size];
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+    quickSort(arr, 0, size - 1);
+
+    printf("Sorted array: ");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+                       break;}
+            case 14 : {printf("Find pairs with a given sum selected\n");
+     int size, i, target;
+
+    printf("Enter array size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+    {
+        printf("Invalid array size\n");
+        return 1;
+    }
+    int arr[size];
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+    printf("Enter target sum: ");
+    scanf("%d", &target);
+
+    findPairsWithSum(arr, size, target);
+
+    return 0;
+}
+                       break;}
+            case 15 : {printf("Longest increasing subsequence selected\n");
+    int size, i, result;
+
+    printf("Enter array size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+    {
+        printf("Invalid array size!\n");
+        return 1;
+    }
+
+    int arr[size];
+
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    result = longestIncreasingSubsequence(arr, size);
+
+    printf("Length of longest increasing subsequence: %d", result);
+
+    return 0;
+}
+                       break;}
             case 0 : {printf("Returning to Main Menu...\n"); break;}
             default : {printf("Invalid choice!\n"); break;}
 
