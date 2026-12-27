@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "headers/numbertheorytool.h"
+#include <stdbool.h>
 //calculating the gcd of two numbers
 
 int gcd(int a, int b)
