@@ -1,6 +1,82 @@
 #include <stdio.h>
 #include "headers/operationOnMatrics.h"
+#include <stdbool.h>
+void addMatrices(int rows, int cols,
+                 int mat1[rows][cols],
+                 int mat2[rows][cols],
+                 int result[rows][cols])
+{
+    int i, j;
+    for(i = 0; i < rows; i++){
+        for(j = 0; j < cols; j++){
 
+    result[i][j] = mat1[i][j] + mat2[i][j];
+        }
+    }
+}
+void subtractMatrices(int rows, int cols,
+                 int mat1[rows][cols],
+                 int mat2[rows][cols],
+                 int result[rows][cols])
+{
+    int i, j;
+    for(i = 0; i < rows; i++){
+        for(j = 0; j < cols; j++){
+
+    result[i][j] = mat1[i][j] - mat2[i][j];
+        }
+    }
+}
+void multiplyMatrices(int rows1, int cols1, int
+mat1[rows1][cols1], int rows2, int cols2, int
+mat2[rows2][cols2], int result[rows1][cols2])
+    {
+    int i, j, k;
+    for(i = 0; i < rows1; i++){
+    for(j = 0; j < cols2; j++){
+
+    result[i][j] = 0;
+            for(k = 0; k < cols1; k++)
+            {
+        result[i][j]=result[i][j]+mat1[i][k] * mat2[k][j];
+            }
+        }
+    }
+}
+void scalarMultiplyMatrix(int rows, int cols,
+                          int matrix[rows][cols], int scalar)
+{
+    int i, j;
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            matrix[i][j] = matrix[i][j] * scalar;
+        }
+    }
+}
+bool isSymmetricMatrix(int size, int matrix[size][size])
+{
+    int i, j;
+
+    for(i = 0; i < size; i++)
+    {
+        for(j = 0; j < size; j++)
+        {
+            if(matrix[i][j] == matrix[j][i])
+            {
+                continue;
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
 void addMatrices(int rows, int cols, int mat1[rows][cols], int mat2[rows][cols], int result[rows][cols]){;}
 void subtractMatrices(int rows, int cols, int mat1[rows][cols], int mat2[rows][cols], int result[rows][cols]){;}
 void multiplyMatrices(int rows1, int cols1, int mat1[rows1][cols1], int rows2, int cols2, int mat2[rows2][cols2], int result[rows1][cols2]){;}
@@ -36,11 +112,230 @@ void operationOnMatricsMenu(void)
         printf("Enter your choice: ");
         scanf("%d", &choice);
         switch (choice) {
-            case 1 : {printf("Adding matrices...\n"); break;}
-            case 2 : {printf("Subtracting matrices...\n"); break;}
-            case 3 : {printf("Multiplying matrices...\n"); break;}
-            case 4 : {printf("Scalar multiplying matrix...\n"); break;}
-            case 5 : {printf("Checking if matrix is symmetric...\n"); break;}
+            case 1 : {printf("Adding matrices...\n");
+                      int rows, cols;
+    int i, j;
+
+    printf("Enter rows: ");
+    scanf("%d", &rows);
+
+    printf("Enter columns: ");
+    scanf("%d", &cols);
+
+    if(rows <= 0 || cols <= 0)
+    {
+        printf("Invalid size");
+        return 1;
+    }
+
+    int mat1[rows][cols];
+    int mat2[rows][cols];
+    int result[rows][cols];
+
+    printf("Enter elements of mat1:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            scanf("%d", &mat1[i][j]);
+        }
+    }
+
+    printf("Enter elements of mat2:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            scanf("%d", &mat2[i][j]);
+        }
+    }
+
+    addMatrices(rows, cols, mat1, mat2, result);
+
+    printf("Result:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            printf("%d ", result[i][j]);
+        }
+    }
+
+    return 0;
+}
+
+                      break;}
+            case 2 : {printf("Subtracting matrices...\n"); 
+                      int rows, cols;
+    int i, j;
+
+    printf("Enter rows: ");
+    scanf("%d", &rows);
+
+    printf("Enter columns: ");
+    scanf("%d", &cols);
+
+    if(rows <= 0 || cols <= 0)
+    {
+        printf("Invalid size");
+        return 1;
+    }
+
+    int mat1[rows][cols];
+    int mat2[rows][cols];
+    int result[rows][cols];
+
+    printf("Enter elements of mat1:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            scanf("%d", &mat1[i][j]);
+        }
+    }
+
+    printf("Enter elements of mat2:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            scanf("%d", &mat2[i][j]);
+        }
+    }
+
+    subtractMatrices(rows, cols, mat1, mat2, result);
+
+    printf("Result:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            printf("%d ", result[i][j]);
+        }
+    }
+
+    return 0;
+}
+
+                      break;}
+            case 3 : {printf("Multiplying matrices...\n");
+                       int rows1, cols1, rows2, cols2;
+
+    printf("Enter rows and columns of first matrix: ");
+    scanf("%d %d", &rows1, &cols1);
+
+    printf("Enter rows and columns of second matrix: ");
+    scanf("%d %d", &rows2, &cols2);
+
+    int mat1[rows1][cols1];
+    int mat2[rows2][cols2];
+    int result[rows1][cols2];
+
+    printf("Enter first matrix:\n");
+    for(int i = 0; i < rows1; i++)
+        for(int j = 0; j < cols1; j++)
+            scanf("%d", &mat1[i][j]);
+
+    printf("Enter second matrix:\n");
+    for(int i = 0; i < rows2; i++)
+        for(int j = 0; j < cols2; j++)
+            scanf("%d", &mat2[i][j]);
+
+    if(cols1 == rows2)
+    {
+        multiplyMatrices(rows1, cols1, mat1, rows2, cols2, mat2, result);
+       printf("result :\n");
+        for(int i = 0; i < rows1; i++)
+        {
+            for(int j = 0; j < cols2; j++)
+                printf("%d ", result[i][j]);
+          printf("\n");
+        }
+    }
+    else
+        printf("Multiplication is not possible.");
+
+    return 0;
+}
+break;}
+            case 4 : {printf("Scalar multiplying matrix...\n");
+                      int rows, cols, scalar;
+    int i, j;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int matrix[rows][cols];
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("Enter scalar: ");
+    scanf("%d", &scalar);
+
+    scalarMultiplyMatrix(rows, cols, matrix, scalar);
+
+    printf("Result:\n");
+
+    for(i = 0; i < rows; i++)
+    {
+        for(j = 0; j < cols; j++)
+        {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+                      break;}
+            case 5 : {printf("Checking if matrix is symmetric...\n");
+                      
+    int size;
+    int i, j;
+
+    printf("Enter matrix size: ");
+    scanf("%d", &size);
+
+    int matrix[size][size];
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < size; i++)
+    {
+        for(j = 0; j < size; j++)
+        {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    if(isSymmetricMatrix(size, matrix) == true)
+    {
+        printf("The matrix is symmetric.\n");
+    }
+    else
+    {
+        printf("The matrix is not symmetric.\n");
+    }
+
+    return 0;
+}
+                      break;}
             case 6 : {printf("Checking if matrix is upper triangular...\n"); break;}
             case 7 : {printf("Calculating determinant of matrix...\n"); break;}
             case 8 : {printf("Calculating trace of matrix...\n"); break;}
