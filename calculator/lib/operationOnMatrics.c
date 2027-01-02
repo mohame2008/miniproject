@@ -74,8 +74,98 @@ bool isSymmetricMatrix(int size, int matrix[size][size])
             }
         }
     }
-
+return true;
+}
+//compare all the elements under the 
+bool isUpperTriangular(int size, int matrix[size][size])
+{
+    for (int i = 1; i < size; i++)
+        for (int j = 0; j < i; j++)
+            if (matrix[i][j] != 0)
+                return false;
     return true;
+}
+int determinantMatrix(int size, int matrix[size][size])
+{
+    int m[size][size];
+    int previous, sign;
+    int i, j, k, p, t;
+
+    previous = 1;
+    sign = 1;
+
+    if (size <= 0)
+        return 0;
+
+    for (i = 0; i < size; i++)
+        for (j = 0; j < size; j++)
+            m[i][j] = matrix[i][j];
+
+    for (k = 0; k < size - 1; k++)
+    {
+        if (m[k][k] == 0)
+        {
+            p = k + 1;
+//finding a non zero pivot
+            while (p < size && m[p][k] == 0)
+                p++;
+
+            if (p == size)
+                return 0;
+//rwo swapping
+            for (j = 0; j < size; j++)
+            {
+                t = m[k][j];
+                m[k][j] = m[p][j];
+                m[p][j] = t;
+            }
+
+            sign = -sign;
+        }
+
+        for (i = k + 1; i < size; i++)
+        {
+            for (j = k + 1; j < size; j++)
+            {
+                m[i][j] = (m[i][j] * m[k][k]- m[i][k] * m[k][j]) / previous;}         
+        }
+
+        previous = m[k][k];
+    }
+    return sign * m[size - 1][size - 1];
+}
+int traceMatrix(int size, int matrix[size][size])
+{
+    int sum = 0;
+    for (int i = 0; i < size; i = i + 1)
+        sum = sum + matrix[i][i];
+    return sum;
+}
+void rotateMatrix90(int size, int matrix[size][size])
+{
+    int i, j, t;
+
+    //Transpose
+    for (i = 0; i < size; i++)
+    {
+        for (j = i + 1; j < size; j++)
+        {
+            t = matrix[i][j];
+            matrix[i][j] = matrix[j][i];
+            matrix[j][i] = t;
+        }
+    }
+
+    //Reverse each row
+    for (i = 0; i < size; i++)
+    {
+        for (j = 0; j < size / 2; j++)
+        {
+            t = matrix[i][j];
+            matrix[i][j] = matrix[i][size - 1 - j];
+            matrix[i][size - 1 - j] = t;
+        }
+    }
 }
 void addMatrices(int rows, int cols, int mat1[rows][cols], int mat2[rows][cols], int result[rows][cols]){;}
 void subtractMatrices(int rows, int cols, int mat1[rows][cols], int mat2[rows][cols], int result[rows][cols]){;}
@@ -311,6 +401,8 @@ break;}
 
     printf("Enter matrix size: ");
     scanf("%d", &size);
+if (size <= 0){printf("invalid size");
+        return 1;}
 
     int matrix[size][size];
 
@@ -336,10 +428,110 @@ break;}
     return 0;
 }
                       break;}
-            case 6 : {printf("Checking if matrix is upper triangular...\n"); break;}
-            case 7 : {printf("Calculating determinant of matrix...\n"); break;}
-            case 8 : {printf("Calculating trace of matrix...\n"); break;}
-            case 9 : {printf("Rotating matrix by 90 degrees...\n"); break;}
+            case 6 : {printf("Checking if matrix is upper triangular...\n");
+   int size, i, j;
+    printf("Enter matrix size: ");
+    scanf("%d", &size);
+
+    if (size <= 0){printf("invalid size");
+        return 1;}
+
+
+    int matrix[size][size];
+
+    printf("Enter matrix elements:\n");
+
+    for (i = 0; i < size; i++)
+        for (j = 0; j < size; j++)
+            scanf("%d", &matrix[i][j]);
+
+    if (isUpperTriangular(size, matrix))
+        printf("Matrix is Upper Triangular");
+    else
+        printf("Matrix is not Upper Triangular");
+
+    return 0;
+}
+                      break;}
+            case 7 : {printf("Calculating determinant of matrix...\n");                
+    int size, i, j, det;
+                      
+    printf("Enter matrix size: ");
+    scanf("%d", &size);
+
+if (size <= 0){printf("invalid size");
+        return 1;}
+
+    int matrix[size][size];
+
+    printf("Enter matrix elements:\n");
+
+    for (i = 0; i < size; i++)
+        for (j = 0; j < size; j++)
+            scanf("%d", &matrix[i][j]);
+
+    det = determinantMatrix(size, matrix);
+
+    printf("Determinant = %d", det);
+
+    return 0;
+}
+                      break;}
+            case 8 : {printf("Calculating trace of matrix...\n");
+     int size, i, j, result;
+
+    printf("Enter matrix size: ");
+    scanf("%d", &size);
+
+    if (size <= 0)
+        return 1;
+    int matrix[size][size];
+
+    printf("Enter matrix elements:\n");
+
+    for (i = 0; i < size; i++)
+        for (j = 0; j < size; j++)
+            scanf("%d", &matrix[i][j]);
+
+    result = traceMatrix(size, matrix);
+
+    printf("Trace = %d", result);
+
+    return 0;
+}
+                      break;}
+            case 9 : {printf("Rotating matrix by 90 degrees...\n");
+                       int size, i, j;
+
+    printf("Enter matrix size: ");
+    scanf("%d", &size);
+
+    if (size <= 0){printf("invalid size");
+        return 1;}
+
+    int matrix[size][size];
+
+    printf("Enter matrix elements:\n");
+
+    for (i = 0; i < size; i++)
+        for (j = 0; j < size; j++)
+            scanf("%d", &matrix[i][j]);
+
+    rotateMatrix90(size, matrix);
+
+    printf("Rotated Matrix:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        for (j = 0; j < size; j++)
+            printf("%d ", matrix[i][j]);
+
+        printf("\n");
+    }
+
+    return 0;
+}
+                      break;}
             case 0 : {printf("Returning to Main Menu...\n"); break;}
             default : {printf("Invalid choice!\n"); break;} 
         }
